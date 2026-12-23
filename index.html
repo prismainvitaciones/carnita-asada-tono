@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Se arma la carnita · Toño cumple 34</title>
+<meta name="description" content="Sábado 15 de mayo de 2027 · 2:00 PM. ¡Toño cumple 34 y se arma la carnita asada! Confirma y dinos qué llevas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Se arma la carnita 🔥 Toño cumple 34">
+<meta property="og:description" content="Sábado 15 de mayo de 2027 · 2:00 PM. Confirma y dinos qué llevas.">
+<meta property="og:url" content="https://carnita-asada-tono.prismainvitaciones.workers.dev/">
+<meta property="og:image" content="https://carnita-asada-tono.prismainvitaciones.workers.dev/preview-carnita.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://carnita-asada-tono.prismainvitaciones.workers.dev/preview-carnita.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carbon: #1E1A17;
+    --carbon-2: #2A2420;
+    --kraft: #F3E3C3;
+    --kraft-2: #E8D2A6;
+    --fuego: #FF6B1A;
+    --chile: #D7263D;
+    --limon: #9BD12F;
+    --mostaza: #FFC531;
+    --texto: #3A2E25;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Rubik', sans-serif; color: var(--carbon); overflow: hidden;
+    background: var(--carbon);
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* Fondo de escritorio */
+  .escritorio {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(255,107,26,.35), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(215,38,61,.28), transparent 45%),
+      repeating-linear-gradient(45deg, #221d19 0 18px, #1E1A17 18px 36px);
+  }
+  .lado {
+    position: fixed; z-index: 1; color: var(--kraft); max-width: 260px; display: none;
+    font-weight: 500; line-height: 1.5;
+  }
+  .lado h3 { font-family: 'Bowlby One', sans-serif; font-weight: 400; font-size: 1.6rem; color: var(--mostaza); line-height: 1.1; margin-bottom: 10px; }
+  .lado.izq { left: 6vw; top: 50%; transform: translateY(-50%); }
+  .lado.der { right: 6vw; top: 50%; transform: translateY(-50%); text-align: right; }
+  .lado kbd { display: inline-block; border: 1.5px solid var(--kraft); border-radius: 6px; padding: 0 7px; margin: 0 2px; font-family: inherit; }
+  @media (min-width: 1000px) { .lado { display: block; } }
+
+  /* Marco de las historias */
+  .historias {
+    position: relative; z-index: 2;
+    width: 100vw; height: 100vh; height: 100dvh;
+    overflow: hidden; background: var(--kraft);
+  }
+  @media (min-width: 600px) {
+    .historias {
+      height: min(92vh, 860px); height: min(92dvh, 860px);
+      width: calc(min(92vh, 860px) * 0.5625); width: calc(min(92dvh, 860px) * 0.5625);
+      border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 6px #0f0c0a;
+    }
+  }
+
+  .barras { position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; gap: 5px; padding: calc(10px + env(safe-area-inset-top)) 12px 0; }
+  .barras span { flex: 1; height: 4px; border-radius: 4px; background: rgba(30,26,23,.18); overflow: hidden; }
+  .barras span i { display: block; height: 100%; width: 0; background: var(--carbon); border-radius: 4px; transition: width .35s ease; }
+  .barras span.hecho i { width: 100%; }
+  .historias.oscuro .barras span { background: rgba(255,255,255,.25); }
+  .historias.oscuro .barras span i { background: #fff; }
+
+  .cabecera { position: absolute; top: calc(22px + env(safe-area-inset-top)); left: 14px; right: 14px; z-index: 30; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--fuego); display: flex; align-items: center; justify-content: center; font-size: 18px; border: 2px solid #fff; }
+  .cab-nombre { font-weight: 700; font-size: .85rem; }
+  .cab-sub { font-size: .72rem; opacity: .7; }
+  .historias.oscuro .cabecera { color: #fff; }
+  .btn-musica { pointer-events: auto; margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(30,26,23,.12); font-size: 16px; cursor: pointer; color: inherit; }
+  .historias.oscuro .btn-musica { background: rgba(255,255,255,.18); }
+  .btn-musica.on { animation: girar 4s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  .slide {
+    position: absolute; inset: 0; padding: calc(78px + env(safe-area-inset-top)) 22px calc(70px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; justify-content: flex-start;
+    opacity: 0; visibility: hidden; transform: scale(1.03);
+    transition: opacity .4s ease, transform .4s ease, visibility .4s;
+    overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+  }
+  .slide::-webkit-scrollbar { display: none; }
+  .slide.activa { opacity: 1; visibility: visible; transform: none; }
+  .slide > * { flex-shrink: 0; }
+  .slide::before, .slide::after { content: ''; flex: 1 0 0; }
+  .s-confirma::before { flex: 0 0 0; }
+
+  .pie { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 0 14px calc(14px + env(safe-area-inset-bottom)); pointer-events: none; }
+  .flecha { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; background: var(--carbon); color: var(--kraft); font-size: 1.2rem; font-weight: 700; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .flecha:disabled { opacity: 0; pointer-events: none; }
+  .historias.oscuro .flecha { background: var(--kraft); color: var(--carbon); }
+  .pista { font-size: .75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: .55; }
+  .historias.oscuro .pista { color: #fff; }
+
+  .titulo { font-family: 'Bowlby One', sans-serif; font-weight: 400; line-height: .98; letter-spacing: .5px; }
+  .etiqueta { display: inline-block; align-self: flex-start; background: var(--carbon); color: var(--mostaza); font-weight: 700; font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; padding: 6px 12px; border-radius: 6px; transform: rotate(-2deg); }
+
+  /* ---------- 1. PORTADA ---------- */
+  .s-portada { background: radial-gradient(circle at 50% 110%, #5a2a12 0%, var(--carbon) 60%); color: var(--kraft); text-align: center; align-items: center; }
+  .papel { position: absolute; top: calc(66px + env(safe-area-inset-top)); left: 0; right: 0; height: 40px; display: flex; pointer-events: none; }
+  .papel span { flex: 1; clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%); opacity: .9; }
+  .asador { width: min(68vw, 240px); margin: 6px auto 4px; position: relative; }
+  .asador svg { width: 100%; display: block; overflow: visible; }
+  .humo { position: absolute; left: 50%; top: 4%; width: 1px; height: 1px; }
+  .humo i { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.22); filter: blur(8px); animation: humo 4s ease-out infinite; }
+  .humo i:nth-child(2) { animation-delay: 1.3s; left: -30px; }
+  .humo i:nth-child(3) { animation-delay: 2.6s; left: 20px; }
+  @keyframes humo { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-150px) scale(2.2); opacity: 0; } }
+  .brasas { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .brasas i { position: absolute; bottom: -10px; width: 5px; height: 5px; border-radius: 50%; background: var(--mostaza); box-shadow: 0 0 8px 2px var(--fuego); animation: brasa linear infinite; }
+  @keyframes brasa { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--dx), -105vh); opacity: 0; } }
+  .s-portada .pre { font-weight: 700; letter-spacing: 4px; font-size: .78rem; text-transform: uppercase; color: var(--mostaza); }
+  .s-portada .titulo { font-size: clamp(2.7rem, 13vw, 3.6rem); color: #fff; margin-top: 8px; }
+  .s-portada .titulo span { color: var(--fuego); display: block; }
+  .s-portada .cumple { margin-top: 14px; font-size: 1.05rem; font-weight: 500; }
+  .s-portada .cumple b { background: var(--mostaza); color: var(--carbon); padding: 2px 8px; border-radius: 6px; }
+  .chip-fecha { margin-top: 18px; display: inline-flex; gap: 8px; align-items: center; border: 2px dashed rgba(243,227,195,.5); padding: 10px 16px; border-radius: 40px; font-weight: 600; font-size: .92rem; }
+  .btn-empezar { margin-top: 22px; background: var(--fuego); color: #fff; border: none; border-radius: 50px; padding: 15px 30px; font-family: 'Rubik'; font-weight: 800; font-size: 1rem; letter-spacing: .5px; cursor: pointer; box-shadow: 0 10px 26px rgba(255,107,26,.45); animation: latido 1.8s ease-in-out infinite; }
+  @keyframes latido { 50% { transform: scale(1.05); } }
+
+  /* ---------- 2. CUÁNDO ---------- */
+  .s-cuando { background: var(--mostaza); }
+  .calendario { margin-top: 18px; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 0 var(--carbon); border: 3px solid var(--carbon); transform: rotate(-2deg); }
+  .cal-top { background: var(--chile); color: #fff; text-align: center; padding: 10px; font-weight: 800; letter-spacing: 4px; font-size: .9rem; }
+  .cal-num { font-family: 'Bowlby One'; font-size: clamp(5rem, 26vw, 7rem); text-align: center; line-height: 1; padding: 10px 0 0; }
+  .cal-dia { text-align: center; font-weight: 700; font-size: 1.05rem; padding-bottom: 14px; letter-spacing: 2px; text-transform: uppercase; }
+  .hora { margin-top: 24px; display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .hora span { flex: none; background: var(--carbon); color: var(--mostaza); border-radius: 10px; padding: 8px 12px; font-size: 1.1rem; white-space: nowrap; }
+  .cuenta { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cuenta div { background: rgba(30,26,23,.1); border-radius: 12px; text-align: center; padding: 10px 0 8px; }
+  .cuenta b { display: block; font-family: 'Bowlby One'; font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+  .cuenta small { font-size: .62rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* ---------- 3. MENÚ ---------- */
+  .s-menu { background: var(--kraft); }
+  .s-menu .titulo { font-size: clamp(2.2rem, 10vw, 2.7rem); margin-top: 12px; }
+  .s-menu .sub { font-size: .9rem; margin-top: 6px; color: var(--texto); }
+  .parrilla { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pieza {
+    position: relative; border: none; cursor: pointer; text-align: left; font-family: 'Rubik';
+    background: var(--carbon); color: var(--kraft); border-radius: 16px; padding: 14px 12px 12px;
+    background-image: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,.05) 14px 17px);
+    transition: transform .2s ease;
+  }
+  .pieza:active { transform: scale(.96); }
+  .pieza .emo { font-size: 1.9rem; display: block; transition: transform .5s ease; }
+  .pieza b { display: block; font-size: .92rem; margin-top: 6px; color: #fff; }
+  .pieza small { font-size: .72rem; opacity: .7; }
+  .pieza .listo { position: absolute; top: 8px; right: 8px; font-size: .62rem; font-weight: 800; letter-spacing: 1px; background: var(--limon); color: var(--carbon); padding: 3px 7px; border-radius: 6px; opacity: 0; transform: scale(.6); transition: .3s; }
+  .pieza.volteada .emo { transform: rotateY(360deg) scale(1.15); }
+  .pieza.volteada .listo { opacity: 1; transform: none; }
+  .pieza.volteada { box-shadow: 0 0 0 3px var(--fuego), 0 0 22px rgba(255,107,26,.5); }
+  .chisporroteo { position: absolute; pointer-events: none; font-size: .9rem; animation: chispa .7s ease-out forwards; }
+  @keyframes chispa { to { transform: translate(var(--dx), -40px); opacity: 0; } }
+  .nota-menu { margin-top: 12px; font-size: .8rem; font-weight: 600; text-align: center; color: var(--texto); }
+
+  /* ---------- 4. DÓNDE ---------- */
+  .s-donde { background: var(--limon); }
+  .s-donde .titulo { font-size: clamp(2.4rem, 11vw, 2.9rem); margin-top: 12px; }
+  .tarjeta-lugar { margin-top: 18px; background: #fff; border: 3px solid var(--carbon); border-radius: 18px; padding: 18px; box-shadow: 6px 6px 0 var(--carbon); }
+  .tarjeta-lugar h4 { font-size: 1.15rem; font-weight: 800; }
+  .tarjeta-lugar p { font-size: .9rem; margin-top: 4px; color: var(--texto); line-height: 1.45; }
+  .mini-mapa { margin-top: 14px; height: 120px; border-radius: 12px; position: relative; overflow: hidden; background:
+      linear-gradient(90deg, transparent 46%, #fff 46% 54%, transparent 54%),
+      linear-gradient(0deg, transparent 40%, #fff 40% 50%, transparent 50%),
+      linear-gradient(25deg, transparent 70%, #fff 70% 75%, transparent 75%),
+      #DDE8C6; }
+  .mini-mapa .pin { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -100%); font-size: 2.2rem; animation: rebote 1.4s ease-in-out infinite; }
+  @keyframes rebote { 50% { transform: translate(-50%, -125%); } }
+  .btn-mapa { display: block; margin-top: 14px; text-align: center; background: var(--carbon); color: var(--limon); text-decoration: none; font-weight: 800; padding: 13px; border-radius: 12px; }
+  .reglas { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .reglas span { background: rgba(30,26,23,.12); font-weight: 600; font-size: .8rem; padding: 7px 11px; border-radius: 30px; }
+
+  /* ---------- 5. CONFIRMA ---------- */
+  .s-confirma { background: var(--carbon); color: var(--kraft); }
+  .s-confirma .etiqueta { background: var(--fuego); color: #fff; }
+  .s-confirma .titulo { font-size: clamp(2.1rem, 9.5vw, 2.6rem); color: #fff; margin-top: 12px; }
+  .s-confirma .sub { font-size: .85rem; opacity: .75; margin-top: 6px; }
+  .campo { margin-top: 14px; }
+  .campo label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--mostaza); margin-bottom: 7px; }
+  .campo input { width: 100%; padding: 13px 14px; border-radius: 12px; border: 2px solid rgba(243,227,195,.25); background: var(--carbon-2); color: #fff; font-family: 'Rubik'; font-size: 1rem; }
+  .campo input:focus { outline: none; border-color: var(--fuego); }
+  .contador { display: flex; align-items: center; gap: 14px; }
+  .contador button { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--kraft); background: none; color: var(--kraft); font-size: 1.3rem; font-weight: 700; cursor: pointer; }
+  .contador b { font-family: 'Bowlby One'; font-weight: 400; font-size: 1.6rem; min-width: 30px; text-align: center; color: #fff; }
+  .contador small { font-size: .8rem; opacity: .7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 2px solid rgba(243,227,195,.35); background: none; color: var(--kraft); font-family: 'Rubik'; font-weight: 600; font-size: .85rem; padding: 8px 12px; border-radius: 30px; cursor: pointer; transition: .2s; }
+  .chip.si { background: var(--mostaza); color: var(--carbon); border-color: var(--mostaza); }
+  .btn-confirmar { margin-top: 18px; width: 100%; border: none; border-radius: 14px; background: var(--fuego); color: #fff; font-family: 'Rubik'; font-weight: 800; font-size: 1.02rem; padding: 16px; cursor: pointer; box-shadow: 0 8px 22px rgba(255,107,26,.4); }
+  .antes { text-align: center; font-size: .75rem; opacity: .65; margin-top: 10px; }
+  .no-puedo { display: block; margin: 8px auto 0; background: none; border: none; color: var(--kraft); opacity: .7; text-decoration: underline; font-family: 'Rubik'; font-size: .8rem; cursor: pointer; }
+
+  /* Celulares bajitos */
+  @media (max-height: 700px) {
+    .slide { padding-top: calc(70px + env(safe-area-inset-top)); padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+    .papel { height: 30px; }
+    .s-portada .titulo { font-size: 2.5rem; }
+    .asador { width: 170px; }
+    .chip-fecha { margin-top: 12px; }
+    .btn-empezar { margin-top: 14px; padding: 13px 26px; }
+    .s-menu .titulo, .s-donde .titulo { font-size: 2rem; }
+    .parrilla { gap: 8px; margin-top: 12px; }
+    .pieza { padding: 9px 10px 8px; }
+    .pieza .emo { font-size: 1.4rem; }
+    .pieza b { font-size: .82rem; margin-top: 3px; }
+    .nota-menu { margin-top: 8px; }
+    .tarjeta-lugar { padding: 14px; margin-top: 12px; }
+    .mini-mapa { height: 70px; margin-top: 10px; }
+    .btn-mapa { padding: 11px; margin-top: 10px; }
+    .reglas { margin-top: 10px; gap: 6px; }
+    .reglas span { font-size: .74rem; padding: 5px 9px; }
+    .cal-num { font-size: 4.6rem; }
+    .s-confirma .titulo { font-size: 1.9rem; }
+    .campo { margin-top: 9px; }
+    .campo input { padding: 10px 12px; }
+    .contador button { width: 36px; height: 36px; }
+    .chip { padding: 6px 10px; font-size: .78rem; }
+    .chips { gap: 6px; }
+    .btn-confirmar { margin-top: 12px; padding: 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="escritorio"></div>
+<div class="lado izq">
+  <h3>Se arma la carnita 🔥</h3>
+  Una invitación tipo historias: pásalas como en Instagram.
+</div>
+<div class="lado der">
+  <h3>¿Cómo se usa?</h3>
+  Usa las flechas <kbd>←</kbd><kbd>→</kbd> de tu teclado o los botones de abajo.
+</div>
+
+<main class="historias oscuro" id="historias">
+  <div class="barras" id="barras"></div>
+  <div class="cabecera">
+    <div class="avatar">🥩</div>
+    <div><div class="cab-nombre">toño.cumple34</div><div class="cab-sub">Carnita asada</div></div>
+    <button class="btn-musica" id="btnMusica" aria-label="Música">♪</button>
+  </div>
+
+  <!-- 1. PORTADA -->
+  <section class="slide s-portada activa" data-tema="oscuro">
+    <div class="papel" id="papel"></div>
+    <div class="brasas" id="brasas"></div>
+    <p class="pre">Estás invitado</p>
+    <h1 class="titulo">Se arma<span>la carnita</span></h1>
+    <div class="asador">
+      <div class="humo"><i></i><i></i><i></i></div>
+      <svg viewBox="0 0 240 170" aria-hidden="true">
+        <ellipse cx="120" cy="58" rx="104" ry="20" fill="#3b322c"/>
+        <path d="M18 58 Q120 170 222 58 Z" fill="#111"/>
+        <path d="M30 62 Q120 150 210 62" fill="none" stroke="#2b2420" stroke-width="3"/>
+        <ellipse cx="120" cy="58" rx="98" ry="16" fill="#2a1a10"/>
+        <ellipse cx="120" cy="60" rx="86" ry="12" fill="#FF6B1A" opacity=".55"/>
+        <g stroke="#9a8f86" stroke-width="2.5">
+          <line x1="34" y1="58" x2="206" y2="58"/><line x1="44" y1="50" x2="196" y2="50"/><line x1="44" y1="66" x2="196" y2="66"/>
+        </g>
+        <rect x="58" y="44" width="46" height="18" rx="8" fill="#8B3A1E"/>
+        <path d="M64 50 l10 6 M78 48 l10 8 M92 50 l8 6" stroke="#4a1b0b" stroke-width="2.5"/>
+        <rect x="112" y="47" width="54" height="13" rx="6.5" fill="#B5442A"/>
+        <path d="M120 49 v9 M132 49 v9 M144 49 v9 M156 49 v9" stroke="#6d2214" stroke-width="2.5"/>
+        <circle cx="180" cy="54" r="9" fill="#7DB52A"/><circle cx="180" cy="54" r="5" fill="#C6E37E"/>
+        <line x1="70" y1="118" x2="52" y2="168" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <line x1="170" y1="118" x2="188" y2="168" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <line x1="120" y1="128" x2="120" y2="168" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="cumple">Porque <b>Toño cumple 34</b> 🎉</p>
+    <div class="chip-fecha">📅 Sáb 15 de mayo · 2:00 PM</div>
+    <button class="btn-empezar" id="btnEmpezar">Ver la invitación 🔥</button>
+  </section>
+
+  <!-- 2. CUÁNDO -->
+  <section class="slide s-cuando" data-tema="claro">
+    <span class="etiqueta">Apártalo</span>
+    <div class="calendario">
+      <div class="cal-top">MAYO · 2027</div>
+      <div class="cal-num">15</div>
+      <div class="cal-dia">Sábado</div>
+    </div>
+    <div class="hora"><span>⏰ 2:00 PM</span><p>…y hasta que se acabe el carbón 🔥</p></div>
+    <div class="cuenta">
+      <div><b id="cd-d">00</b><small>Días</small></div>
+      <div><b id="cd-h">00</b><small>Horas</small></div>
+      <div><b id="cd-m">00</b><small>Min</small></div>
+      <div><b id="cd-s">00</b><small>Seg</small></div>
+    </div>
+  </section>
+
+  <!-- 3. MENÚ -->
+  <section class="slide s-menu" data-tema="claro">
+    <span class="etiqueta">El menú</span>
+    <h2 class="titulo">¿Qué hay en el asador?</h2>
+    <p class="sub">Toca cada cosa para voltearla 👇</p>
+    <div class="parrilla" id="parrilla">
+      <button class="pieza"><span class="listo">¡LISTO!</span><span class="emo">🥩</span><b>Arrachera</b><small>marinada de la casa</small></button>
+      <button class="pieza"><span class="listo">¡LISTO!</span><span class="emo">🌭</span><b>Chorizo argentino</b><small>y salchichas</small></button>
+      <button class="pieza"><span class="listo">¡LISTO!</span><span class="emo">🧅</span><b>Cebollitas</b><small>con limón y sal</small></button>
+      <button class="pieza"><span class="listo">¡LISTO!</span><span class="emo">🌶️</span><b>Nopales y chiles</b><small>toreados</small></button>
+      <button class="pieza"><span class="listo">¡LISTO!</span><span class="emo">🥑</span><b>Guacamole</b><small>y salsas</small></button>
+      <button class="pieza"><span class="listo">¡LISTO!</span><span class="emo">🫘</span><b>Frijoles charros</b><small>en su olla</small></button>
+    </div>
+    <p class="nota-menu" id="notaMenu">Hay opción sin carne 🌽 avísanos al confirmar</p>
+  </section>
+
+  <!-- 4. DÓNDE -->
+  <section class="slide s-donde" data-tema="claro">
+    <span class="etiqueta">Llégale</span>
+    <h2 class="titulo">En el patio de Toño</h2>
+    <div class="tarjeta-lugar">
+      <h4>🏡 Casa de Toño</h4>
+      <p>Calle Fresno 48, Col. Las Arboledas<br>Ciudad de México</p>
+      <div class="mini-mapa"><span class="pin">📍</span></div>
+      <a class="btn-mapa" href="https://www.google.com/maps/search/?api=1&query=Calle+Fresno+48+Ciudad+de+Mexico" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+    </div>
+    <div class="reglas">
+      <span>👕 Ven cómodo</span><span>🧢 Trae gorra</span><span>🐶 Mascotas bienvenidas</span><span>🚗 Hay lugar para estacionarse</span>
+    </div>
+  </section>
+
+  <!-- 5. CONFIRMA -->
+  <section class="slide s-confirma" data-tema="oscuro">
+    <span class="etiqueta">Confirma</span>
+    <h2 class="titulo">¿Le caes?</h2>
+    <p class="sub">Dinos cuántos van y qué te toca llevar.</p>
+    <div class="campo">
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" type="text" placeholder="Ej. La Güera" autocomplete="name">
+    </div>
+    <div class="campo">
+      <label>¿Cuántos van?</label>
+      <div class="contador">
+        <button type="button" id="menos" aria-label="Menos">−</button>
+        <b id="personas">1</b>
+        <button type="button" id="mas" aria-label="Más">+</button>
+        <small id="personasTxt">persona</small>
+      </div>
+    </div>
+    <div class="campo">
+      <label>Yo llevo… (elige uno o varios)</label>
+      <div class="chips" id="chips">
+        <button type="button" class="chip">🧊 Hielo</button>
+        <button type="button" class="chip">🥤 Refrescos</button>
+        <button type="button" class="chip">🍺 Cheves</button>
+        <button type="button" class="chip">🌮 Tortillas</button>
+        <button type="button" class="chip">🔥 Carbón</button>
+        <button type="button" class="chip">🍰 Postre</button>
+        <button type="button" class="chip">🥗 Ensalada</button>
+        <button type="button" class="chip">😇 Solo mi presencia</button>
+      </div>
+    </div>
+    <button class="btn-confirmar" id="btnConfirmar">Confirmar por WhatsApp 🔥</button>
+    <button class="no-puedo" id="noPuedo">No puedo ir 😢</button>
+    <p class="antes">Confirma antes del lunes 10 de mayo</p>
+  </section>
+
+  <div class="pie">
+    <button class="flecha" id="prev" aria-label="Anterior">‹</button>
+    <span class="pista" id="pista">Toca para avanzar</span>
+    <button class="flecha" id="next" aria-label="Siguiente">›</button>
+  </div>
+</main>
+
+<audio id="musica" loop preload="none"><source src="musica.mp3" type="audio/mpeg"></audio>
+
+<script>
+  // Número de WhatsApp que recibe las confirmaciones (cambiar por el real)
+  const WHATSAPP = '5215500000000';
+  const FECHA = new Date('2027-05-15T14:00:00-06:00');
+
+  const caja = document.getElementById('historias');
+  const slides = [...document.querySelectorAll('.slide')];
+  const barras = document.getElementById('barras');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const pista = document.getElementById('pista');
+  let actual = 0;
+
+  slides.forEach(() => { const s = document.createElement('span'); s.appendChild(document.createElement('i')); barras.appendChild(s); });
+
+  function ir(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[actual].classList.remove('activa');
+    actual = n;
+    slides[actual].classList.add('activa');
+    slides[actual].scrollTop = 0;
+    caja.classList.toggle('oscuro', slides[actual].dataset.tema === 'oscuro');
+    [...barras.children].forEach((b, i) => b.classList.toggle('hecho', i <= actual));
+    prev.disabled = actual === 0;
+    next.disabled = actual === slides.length - 1;
+    pista.textContent = actual === slides.length - 1 ? '¡Ya casi!' : (actual === 0 ? 'Toca para avanzar' : (actual + 1) + ' de ' + slides.length);
+  }
+  ir(0);
+
+  prev.addEventListener('click', e => { e.stopPropagation(); ir(actual - 1); });
+  next.addEventListener('click', e => { e.stopPropagation(); ir(actual + 1); });
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') ir(actual + 1);
+    if (e.key === 'ArrowLeft') ir(actual - 1);
+  });
+
+  // Tocar la pantalla: lado izquierdo regresa, el resto avanza (sin interferir con botones o campos)
+  caja.addEventListener('click', e => {
+    if (e.target.closest('button, a, input, label, .chips, .parrilla, .contador')) return;
+    const r = caja.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.3) ir(actual - 1); else ir(actual + 1);
+  });
+
+  // Deslizar con el dedo
+  let x0 = null, y0 = null;
+  caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  caja.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { dx < 0 ? ir(actual + 1) : ir(actual - 1); }
+    x0 = null;
+  });
+
+  // Papel picado
+  const colores = ['#FF6B1A', '#FFC531', '#9BD12F', '#D7263D', '#F3E3C3', '#FF6B1A', '#FFC531', '#9BD12F'];
+  const papel = document.getElementById('papel');
+  colores.forEach(c => { const s = document.createElement('span'); s.style.background = c; papel.appendChild(s); });
+
+  // Brasas que suben
+  const brasas = document.getElementById('brasas');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('i');
+    b.style.left = Math.random() * 100 + '%';
+    b.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    b.style.animationDuration = (Math.random() * 4 + 4) + 's';
+    b.style.animationDelay = (Math.random() * -8) + 's';
+    brasas.appendChild(b);
+  }
+
+  // Música (solo al tocar)
+  const audio = document.getElementById('musica');
+  const btnMusica = document.getElementById('btnMusica');
+  function tocar() { audio.play().then(() => btnMusica.classList.add('on')).catch(() => {}); }
+  btnMusica.addEventListener('click', e => {
+    e.stopPropagation();
+    if (audio.paused) tocar(); else { audio.pause(); btnMusica.classList.remove('on'); }
+  });
+  document.getElementById('btnEmpezar').addEventListener('click', e => { e.stopPropagation(); tocar(); ir(1); });
+
+  // Cuenta regresiva
+  const pad = n => String(n).padStart(2, '0');
+  function cuenta() {
+    const d = Math.max(0, FECHA - new Date());
+    document.getElementById('cd-d').textContent = pad(Math.floor(d / 864e5));
+    document.getElementById('cd-h').textContent = pad(Math.floor(d / 36e5) % 24);
+    document.getElementById('cd-m').textContent = pad(Math.floor(d / 6e4) % 60);
+    document.getElementById('cd-s').textContent = pad(Math.floor(d / 1e3) % 60);
+  }
+  cuenta(); setInterval(cuenta, 1000);
+
+  // Asador interactivo: voltear cada pieza
+  const piezas = [...document.querySelectorAll('.pieza')];
+  const notaMenu = document.getElementById('notaMenu');
+  piezas.forEach(p => p.addEventListener('click', e => {
+    p.classList.toggle('volteada');
+    for (let i = 0; i < 4; i++) {
+      const c = document.createElement('span');
+      c.className = 'chisporroteo'; c.textContent = ['✨', '🔥', '💨'][i % 3];
+      c.style.left = (20 + Math.random() * 60) + '%'; c.style.top = '30%';
+      c.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      p.appendChild(c); setTimeout(() => c.remove(), 700);
+    }
+    const listas = piezas.filter(x => x.classList.contains('volteada')).length;
+    notaMenu.textContent = listas === piezas.length ? '¡Todo listo! Ya nomás faltas tú 😎' : 'Hay opción sin carne 🌽 avísanos al confirmar';
+  }));
+
+  // Confirmación
+  let personas = 1;
+  const pEl = document.getElementById('personas'), pTxt = document.getElementById('personasTxt');
+  function pintar() { pEl.textContent = personas; pTxt.textContent = personas === 1 ? 'persona' : 'personas'; }
+  document.getElementById('menos').addEventListener('click', () => { if (personas > 1) { personas--; pintar(); } });
+  document.getElementById('mas').addEventListener('click', () => { if (personas < 10) { personas++; pintar(); } });
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => c.classList.toggle('si')));
+
+  function enviar(msg) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank'); }
+  document.getElementById('btnConfirmar').addEventListener('click', () => {
+    const inp = document.getElementById('nombre');
+    const nombre = inp.value.trim();
+    if (!nombre) { inp.focus(); inp.placeholder = '¡Escribe tu nombre! 👀'; return; }
+    const lleva = [...document.querySelectorAll('.chip.si')].map(c => c.textContent.replace(/^\S+\s/, ''));
+    let msg = '¡Le caigo a la carnita! 🔥\nNombre: ' + nombre + '\nVamos: ' + personas + (personas === 1 ? ' persona' : ' personas');
+    if (lleva.length) msg += '\nYo llevo: ' + lleva.join(', ');
+    enviar(msg);
+  });
+  document.getElementById('noPuedo').addEventListener('click', () => {
+    const nombre = document.getElementById('nombre').value.trim();
+    enviar('¡Feliz cumple, Toño! 🎉 Esta vez no voy a poder ir a la carnita 😢' + (nombre ? '\n— ' + nombre : ''));
+  });
+</script>
+</body>
+</html>
